@@ -1,0 +1,179 @@
+diff --git a/evaluation/robotwin/eval_policy_client_openpi.py b/evaluation/robotwin/eval_policy_client_openpi.py
+index 85957da..1656fe0 100644
+--- a/evaluation/robotwin/eval_policy_client_openpi.py
++++ b/evaluation/robotwin/eval_policy_client_openpi.py
+@@ -18,6 +18,13 @@ os.chdir(robotwin_root)
+ 
+ from envs import CONFIGS_PATH
+ from envs.utils.create_actor import UnStableError
++# Optional: ROBOTWIN_DENOISER=optix replaces the ray-tracing denoiser that RoboTwin requests ("oidn"). OIDN has no
++# CUDA backend on some recent GPUs (svulkan2 then logs "OIDN Error: unsupported device type: CUDA" and the camera
++# images stay grainy); OptiX denoises there.
++if os.environ.get("ROBOTWIN_DENOISER"):
++    import sapien as _sapien
++    _orig_set_denoiser = _sapien.render.set_ray_tracing_denoiser
++    _sapien.render.set_ray_tracing_denoiser = lambda name: _orig_set_denoiser(os.environ["ROBOTWIN_DENOISER"])
+ 
+ import numpy as np
+ from pathlib import Path
+@@ -514,6 +521,29 @@ def add_init_pose(new_pose, init_pose):
+     right_pose = add_eef_pose(new_pose[8:], init_pose[8:])
+     return np.concatenate([left_pose, right_pose])
+ 
++
++_PLANNER_FREE_NOOPS = ("grasp_actor", "place_actor", "move_by_displacement", "move_to_pose", "back_to_origin",
++                       "open_gripper", "close_gripper")
++
++
++def _episode_info_without_planner(TASK_ENV, now_id, now_seed, args):
++    """Episode info (it gives the instruction) of a listed seed on which the scripted expert raised: run the task's
++    play_once() with the motion primitives replaced by no-ops, so that no motion planning takes place."""
++    TASK_ENV.setup_demo(now_ep_num=now_id, seed=now_seed, is_test=True, **args)
++    try:
++        for _n in _PLANNER_FREE_NOOPS:
++            setattr(TASK_ENV, _n, lambda *a, **k: (k.get("arm_tag"), []))
++        TASK_ENV.move = lambda *a, **k: True
++        info = TASK_ENV.play_once()
++    finally:
++        for _n in _PLANNER_FREE_NOOPS + ("move",):
++            TASK_ENV.__dict__.pop(_n, None)
++        TASK_ENV.close_env()
++    if not info or not info.get("info"):
++        raise RuntimeError(f"[EVAL_SEEDS] planner-free pass gave no info for listed seed {now_seed}")
++    return info
++
++
+ def eval_policy(task_name,
+                 TASK_ENV,
+                 args,
+@@ -541,12 +571,25 @@ def eval_policy(task_name,
+     now_seed = st_seed
+     clear_cache_freq = args["clear_cache_freq"]
+ 
++    # EVAL_SEEDS_FILE (json with a "seeds" list): evaluate exactly these scene seeds in this order, one episode per
++    # entry, so that every model sees the same scenes. A listed seed is never replaced: the scripted expert still runs
++    # on it, because its episode info gives the instruction, but its outcome does not decide whether the seed is used.
++    seed_list = None
++    if os.environ.get("EVAL_SEEDS_FILE"):
++        import json as _json
++        seed_list = [int(s) for s in _json.load(open(os.environ["EVAL_SEEDS_FILE"]))["seeds"]][:test_num]
++        test_num = len(seed_list)
++        print(f"[EVAL_SEEDS] {task_name}: {seed_list}")
++
+     args["eval_mode"] = True
+ 
+     while succ_seed < test_num:
++        if seed_list is not None:
++            now_seed = seed_list[succ_seed]
+         render_freq = args["render_freq"]
+         args["render_freq"] = 0
+ 
++        _forced_info = False
+         if expert_check:
+             try:
+                 TASK_ENV.setup_demo(now_ep_num=now_id, seed=now_seed, is_test=True, **args)
+@@ -554,18 +597,46 @@ def eval_policy(task_name,
+                 TASK_ENV.close_env()
+             except UnStableError as e:
+                 TASK_ENV.close_env()
++                if seed_list is not None:
++                    # listed seed: the expert's planner is stochastic, so try the seed up to three times
++                    _tries = getattr(TASK_ENV, "_seed_tries", {})
++                    _tries[now_seed] = _tries.get(now_seed, 0) + 1
++                    TASK_ENV._seed_tries = _tries
++                    args["render_freq"] = render_freq
++                    if _tries[now_seed] < 3:
++                        continue
++                    raise RuntimeError(f"[EVAL_SEEDS] listed seed {now_seed}: scene setup keeps raising {e!r}; "
++                                       f"not replacing it") from e
+                 now_seed += 1
+                 args["render_freq"] = render_freq
+                 continue
+             except Exception as e:
+                 TASK_ENV.close_env()
+-                now_seed += 1
+-                args["render_freq"] = render_freq
+-                print(f"error occurs ! {e}")
+-                traceback.print_exc()
+-                continue
+-
+-        if (not expert_check) or (TASK_ENV.plan_success and TASK_ENV.check_success()):
++                if seed_list is not None:
++                    # listed seed: the expert's planner is stochastic, so try the seed up to three times
++                    _tries = getattr(TASK_ENV, "_seed_tries", {})
++                    _tries[now_seed] = _tries.get(now_seed, 0) + 1
++                    TASK_ENV._seed_tries = _tries
++                    args["render_freq"] = render_freq
++                    if _tries[now_seed] < 3:
++                        continue
++                    args["render_freq"] = 0
++                    episode_info = _episode_info_without_planner(TASK_ENV, now_id, now_seed, args)
++                    args["render_freq"] = render_freq
++                    _forced_info = True
++                    print(f"[EVAL_SEEDS] expert raised {e!r} on listed seed {now_seed}; evaluated anyway, "
++                          f"info from planner-free pass: {episode_info['info']}", flush=True)
++                if not _forced_info:
++                    now_seed += 1
++                    args["render_freq"] = render_freq
++                    print(f"error occurs ! {e}")
++                    traceback.print_exc()
++                    continue
++
++        expert_ok = (not expert_check) or (not _forced_info and TASK_ENV.plan_success and TASK_ENV.check_success())
++        if seed_list is not None and not expert_ok and not _forced_info:
++            print(f"[EVAL_SEEDS] expert failed on listed seed {now_seed}; evaluated anyway")
++        if expert_ok or seed_list is not None:
+             succ_seed += 1
+             suc_test_seed_list.append(now_seed)
+         else:
+@@ -613,7 +684,9 @@ def eval_policy(task_name,
+         succ = False
+ 
+         prompt = TASK_ENV.get_instruction()
+-        icl_video_path = select_icl_video(
++        # a map entry "<task>@<seed>" is the reference video of that scene (twin videos); otherwise the task's entry
++        per_seed = args["icl_video_mapping"].get(f"{task_name}@{now_seed}")
++        icl_video_path = per_seed[0] if per_seed else select_icl_video(
+             args["icl_video_mapping"],
+             task_name,
+             args["icl_seed"],
+diff --git a/wan_va/modules/model.py b/wan_va/modules/model.py
+index 182e1b7..f45dca3 100644
+--- a/wan_va/modules/model.py
++++ b/wan_va/modules/model.py
+@@ -28,8 +28,11 @@ from functools import partial
+ 
+ try:
+     from flash_attn_interface import flash_attn_func
+-except:
+-    from flash_attn import flash_attn_func
++except Exception:
++    try:
++        from flash_attn import flash_attn_func
++    except Exception:          # no usable flash-attn build: fall back to torch scaled-dot-product attention
++        flash_attn_func = None
+ 
+ __all__ = ['WanTransformer3DModel']
+ 
+@@ -308,7 +311,7 @@ class WanAttention(torch.nn.Module):
+         if attn_mode == 'torch':
+             self.attn_op = custom_sdpa
+         elif attn_mode == 'flashattn':
+-            self.attn_op = flash_attn_func
++            self.attn_op = flash_attn_func if flash_attn_func is not None else custom_sdpa
+         elif attn_mode == 'flex':
+             self.attn_op = FlexAttnFunc(cross_attention_dim_head is not None)
+         else:
+diff --git a/wan_va/wan_va_server.py b/wan_va/wan_va_server.py
+index 2e58477..7b8decd 100644
+--- a/wan_va/wan_va_server.py
++++ b/wan_va/wan_va_server.py
+@@ -534,6 +534,8 @@ class VA_Server:
+                 f"ICL latent has {latent.shape[1]} channels; expected {expected_channels}"
+             )
+         text_emb = self.prompt_embeds if text_emb is None else text_emb.to(self.device)
++        if os.environ.get('ICL_TEXT_OFF', '0') == '1':      # the reference stream gets the empty-text embedding
++            text_emb = self.negative_prompt_embeds.to(self.device)
+         latent = latent.to(device=self.device, dtype=self.dtype)
+         patch_size = self.transformer.patch_size
+         grid_id = get_mesh_id(

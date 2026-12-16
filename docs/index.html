@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding-WAM: Code-Guided World Action Models</title>
+<meta name="description" content="Coding-WAM: a coding agent imagines a robot task in code, verifies it in a physics twin of the scene and renders a twin video that a world action model follows in closed loop, for strong zero-shot manipulation on unseen tasks and objects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="#top">Coding-WAM</a>
+  <nav aria-label="Sections">
+    <a href="#idea">Idea</a>
+    <a href="#method">Method</a>
+    <a href="#simulation">Simulation</a>
+    <a href="#real-robot">Real robot</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= hero ================= -->
+  <section class="hero wrap">
+    <h1>
+      <span class="h1-code">Imagine in Code,<span class="caret" aria-hidden="true"></span></span>
+      <span class="h1-world">Act in the World</span>
+      <span class="h1-sub">Code-Guided World Action Models</span>
+    </h1>
+    <div class="hero-side">
+    <p class="lede">A coding agent writes the task as a program, tests it in a physics twin of the robot&rsquo;s own
+      scene, and renders the accepted run as a <em>twin video</em>. A world action model follows this video in closed
+      loop. Together, the agent and the model form a <strong>strong zero-shot policy</strong> for tasks and objects
+      absent from training.</p>
+
+    <!-- EDIT: authors and affiliations. A further author is one more <li>, a further affiliation goes into the line below. -->
+    <div class="byline">
+      <ul class="authors">
+        <li>Wenrui Bao<sup>1</sup></li>
+        <li>Xinxin Liu<sup>1</sup></li>
+      </ul>
+      <p class="affil"><sup>1</sup>University of Central Florida</p>
+    </div>
+
+    <!-- EDIT: put the real addresses into href and remove class="soon" and aria-disabled when a link is ready. -->
+    <div class="links">
+      <a class="btn soon" aria-disabled="true" tabindex="-1"><span>Paper</span><small>soon</small></a>
+      <a class="btn soon" aria-disabled="true" tabindex="-1"><span>arXiv</span><small>soon</small></a>
+      <a class="btn" href="https://github.com/BWR-hhh/CodingWAM"><span>Code</span></a>
+      <a class="btn" href="https://huggingface.co/ruirui4/CodingWAM"><span>Models</span></a>
+      <a class="btn" href="https://huggingface.co/datasets/ruirui4/CodingWAM"><span>Twin videos</span></a>
+      <a class="btn" href="#bibtex"><span>BibTeX</span></a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ================= program, twin video, rollout ================= -->
+  <section class="wrap" aria-labelledby="demo-title">
+    <div class="viewer" id="viewer-real" data-viewer="real">
+      <div class="viewer-head">
+        <h2 id="demo-title" class="viewer-title">One trial on the real robot</h2>
+        <div class="tabs" role="tablist" aria-label="Real-robot trial">
+          <button role="tab" id="tab-bowl" aria-selected="true" aria-controls="viewer-real-panel" data-ex="bowl">In the bowl</button>
+          <button role="tab" id="tab-plate" aria-selected="false" aria-controls="viewer-real-panel" data-ex="plate" tabindex="-1">On the plate</button>
+          <button role="tab" id="tab-basket" aria-selected="false" aria-controls="viewer-real-panel" data-ex="basket" tabindex="-1">In the basket</button>
+        </div>
+      </div>
+      <div id="viewer-real-panel" role="tabpanel" aria-labelledby="tab-bowl">
+        <p class="instruction"><span class="tag">Instruction</span><q data-slot="instruction">put the blue can in the bowl</q>
+          <span class="meta" data-slot="meta">can starts on the table &middot; program and twin video written in 65&nbsp;s &middot; 10.8&nbsp;s of robot motion</span></p>
+        <div class="panes">
+          <figure class="pane pane-code">
+            <figcaption><span class="file">task.py</span><span class="by">written by the coding agent</span></figcaption>
+            <pre class="code" data-slot="code" tabindex="0" aria-label="Program written by the coding agent, abridged"></pre>
+          </figure>
+          <div class="flow flow-1" aria-hidden="true"><span>run in<br>the twin</span></div>
+          <figure class="pane pane-twin">
+            <figcaption><span class="dot"></span>Twin video <span class="by">imagined in code</span></figcaption>
+            <video data-slot="twin" muted playsinline loop preload="metadata" poster="media/real_bowl_twin.jpg" src="media/real_bowl_twin.mp4"
+              aria-label="Twin video: the simulated arm puts the blue can in the bowl"></video>
+          </figure>
+          <div class="flow flow-2" aria-hidden="true"><span>in-context<br>reference</span></div>
+          <figure class="pane pane-real">
+            <figcaption><span class="dot"></span>Robot rollout <span class="by">closed loop</span></figcaption>
+            <video data-slot="rollout" muted playsinline loop preload="metadata" poster="media/real_bowl_rollout.jpg" src="media/real_bowl_rollout.mp4"
+              aria-label="Front camera: the real arm puts the blue can in the bowl"></video>
+          </figure>
+        <div class="transport">
+          <button class="play" type="button" aria-label="Play both videos" data-slot="play">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i-play" d="M6 4l11 6-11 6z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>
+          </button>
+          <div class="bar" data-slot="bar" role="slider" tabindex="0" aria-label="Position in the videos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          <span class="time" data-slot="time">0.0 / 10.9 s</span>
+        </div>
+        <p class="note">The blue can occurs in no demonstration, and the model receives no language instruction. The twin video
+          is slowed to the length of the rollout. The rollout shows the executed motion, without the pauses in which the model
+          computes. The program is abridged.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= key numbers ================= -->
+  <section class="wrap numbers" aria-label="Key results">
+    <dl class="figures-aside">
+      <div><dt><b>61.6</b><span>%</span></dt><dd>zero-shot success on seven unseen RoboTwin&nbsp;2.0 tasks, against 54.6% with human videos</dd></div>
+      <div><dt><b>24</b><span>/30</span></dt><dd>real-robot trials succeed zero-shot with a can that occurs in no demonstration</dd></div>
+    </dl>
+  </section>
+
+  <!-- ================= idea: human video and twin video ================= -->
+  <section class="wrap" id="idea">
+    <p class="eyebrow">Idea</p>
+    <h2>A reference made for the robot&rsquo;s own situation</h2>
+    <p class="lead">An in-context WAM acts by following a reference video. Unlike a human video, a twin video shows the robot
+      itself in its current scene, from its own camera, with motion tested for feasibility.</p>
+    <div class="refs">
+      <p class="instruction"><span class="tag">Instruction</span><q>Grab the medium-sized plastic blue cup, then place it onto the grainy texture coaster.</q></p>
+      <div class="ref ref-human">
+        <div class="ref-label">
+          <span class="chip">Before</span>
+          <h3>Human video</h3>
+          <ul>
+            <li>shows a human, not the robot</li>
+            <li>often another scene and viewpoint</li>
+            <li>motion never tested on the robot</li>
+          </ul>
+        </div>
+        <div class="strip">
+          <img src="img/cup_human_0.webp" width="426" height="320" loading="lazy" alt="Human video, start: two hands, a blue cup and a coaster on a table">
+          <img src="img/cup_human_1.webp" width="426" height="320" loading="lazy" alt="Human video: a hand grasps the cup">
+          <img src="img/cup_human_2.webp" width="426" height="320" loading="lazy" alt="Human video: the hand sets the cup on the coaster">
+          <img src="img/cup_human_3.webp" width="426" height="320" loading="lazy" alt="Human video, end: the cup stands on the coaster">
+        </div>
+      </div>
+      <div class="ref ref-twin">
+        <div class="ref-label">
+          <span class="chip">Ours</span>
+          <h3>Twin video</h3>
+          <ul>
+            <li>shows the robot itself</li>
+            <li>its current scene, from its own camera</li>
+            <li>motion checked in physics before the robot moves</li>
+          </ul>
+        </div>
+        <div class="strip">
+          <img src="img/cup_twin_0.webp" width="480" height="360" loading="lazy" alt="Twin video, start: the simulated cup and coaster as the robot's camera sees them">
+          <img src="img/cup_twin_1.webp" width="480" height="360" loading="lazy" alt="Twin video: the simulated gripper grasps the cup">
+          <img src="img/cup_twin_2.webp" width="480" height="360" loading="lazy" alt="Twin video: the simulated arm sets the cup on the coaster">
+          <img src="img/cup_twin_3.webp" width="480" height="360" loading="lazy" alt="Twin video, end: the cup stands on the coaster">
+        </div>
+      </div>
+    </div>
+    <p class="note">The two references of one RoboTwin&nbsp;2.0 task, place empty cup. The human video is the one the baseline
+      receives for this task. The twin video is written by the coding agent for the layout of this episode.</p>
+  </section>
+
+  <!-- ================= method ================= -->
+  <section class="wrap" id="method">
+    <p class="eyebrow">Method</p>
+    <h2>How it works</h2>
+    <div class="phases">
+      <article class="phase phase-code">
+        <h3><span class="num">1</span>Imagine in code</h3>
+        <p>From one RGB-D image, the agent gets a physics twin of the scene, with one primitive per object. It writes the
+          task as a short program of skills and success checks, runs the program in the twin, and revises it until the
+          checks pass.</p>
+      </article>
+      <article class="phase phase-world">
+        <h3><span class="num">2</span>Act in the world</h3>
+        <p>The accepted run is rendered from the pose of the robot&rsquo;s camera. This twin video shows the robot itself
+          in its current scene, and the world action model follows it in closed loop from its own camera images.</p>
+      </article>
+    </div>
+    <figure class="fig fig-wide">
+      <img src="img/overview.webp" width="2200" height="1089" loading="lazy"
+        alt="Overview of Coding-WAM. Top: the coding agent reads the sensor package and the instruction, writes a task program and checks it in the physics twin. Bottom: the verified run is rendered as a twin video, which the world action model follows in closed loop.">
+      <figcaption>Overview of Coding-WAM. To follow twin videos, the world action model is fine-tuned on robot demonstrations
+        that are each paired with a twin video of the same motion.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= simulation ================= -->
+  <section class="wrap" id="simulation">
+    <p class="eyebrow">Simulation &middot; RoboTwin&nbsp;2.0</p>
+    <h2>Strong zero-shot generalization to unseen tasks</h2>
+    <p class="lead">The seven test tasks of RoboTwin&nbsp;2.0 are held out from training, so every episode is zero-shot.
+      Coding-WAM succeeds in 61.6% of the episodes, against 54.6% for the same model fine-tuned with human videos.</p>
+
+    <div class="sim-grid">
+      <div class="bars" role="img" aria-label="Zero-shot success on the seven unseen RoboTwin 2.0 tasks: WAN-Action 10.98, LingBot-VA 17.45, Zero-WAM 46.95, Zero-WAM dagger 54.57, Coding-WAM 61.64 percent">
+        <p class="bars-title">Zero-shot success <span>average of seven unseen tasks, %</span></p>
+        <p class="group">language instruction</p>
+        <div class="bar-row"><span class="name">WAN-Action</span><span class="track"><i style="--v:10.98"></i></span><span class="val">10.98</span></div>
+        <div class="bar-row"><span class="name">LingBot-VA</span><span class="track"><i style="--v:17.45"></i></span><span class="val">17.45</span></div>
+        <p class="group">human video</p>
+        <div class="bar-row"><span class="name">Zero-WAM</span><span class="track"><i style="--v:46.95"></i></span><span class="val">46.95</span></div>
+        <div class="bar-row"><span class="name">Zero-WAM<sup>&dagger;</sup></span><span class="track"><i style="--v:54.57"></i></span><span class="val">54.57</span></div>
+        <p class="group group-twin">twin video</p>
+        <div class="bar-row ours"><span class="name">Coding-WAM</span><span class="track"><i style="--v:61.64"></i></span><span class="val">61.64</span></div>
+      </div>
+
+      <div class="viewer viewer-two" id="viewer-sim" data-viewer="sim">
+        <div class="viewer-head">
+          <div class="tabs" role="tablist" aria-label="RoboTwin task">
+            <button role="tab" id="tab-stapler" aria-selected="true" aria-controls="viewer-sim-panel" data-ex="stapler">Move stapler to pad</button>
+            <button role="tab" id="tab-bread" aria-selected="false" aria-controls="viewer-sim-panel" data-ex="bread" tabindex="-1">Place bread in basket</button>
+          </div>
+        </div>
+        <div id="viewer-sim-panel" role="tabpanel" aria-labelledby="tab-stapler">
+          <p class="instruction"><span class="tag">Instruction</span><q data-slot="instruction">Use the left arm to grab the bright blue smooth stapler and place it on Cyan mat</q></p>
+          <div class="panes">
+            <figure class="pane pane-twin">
+              <figcaption><span class="dot"></span>Twin video <span class="by">imagined in code</span></figcaption>
+              <video data-slot="twin" muted playsinline loop preload="metadata" poster="media/sim_stapler_twin.jpg" src="media/sim_stapler_twin.mp4"
+                aria-label="Twin video: the simulated arm moves a blue box onto the mat"></video>
+            </figure>
+            <figure class="pane pane-real">
+              <figcaption><span class="dot"></span>Rollout <span class="by">closed loop</span></figcaption>
+              <video data-slot="rollout" muted playsinline loop preload="metadata" poster="media/sim_stapler_rollout.jpg" src="media/sim_stapler_rollout.mp4"
+                aria-label="Rollout in RoboTwin: the arm moves the stapler onto the mat"></video>
+            </figure>
+          <div class="transport">
+            <button class="play" type="button" aria-label="Play both videos" data-slot="play">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="i-play" d="M6 4l11 6-11 6z"/><path class="i-pause" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg>
+            </button>
+            <div class="bar" data-slot="bar" role="slider" tabindex="0" aria-label="Position in the videos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <span class="time" data-slot="time">0.0 / 6.1 s</span>
+          </div>
+        </div>
+        </div>
+        <p class="note">A twin video is a coarse picture of the scene, with the stapler as a blue box and the bread as a yellow
+          cube. The rollout still grasps the same object and passes through the same stages. Both videos are shown at a
+          common length.</p>
+      </div>
+    </div>
+
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Success rates per task">
+      <table>
+        <caption>Zero-shot success rates (%) on the seven unseen tasks. Zero-WAM<sup>&dagger;</sup> and Coding-WAM are fine-tuned on the
+          same robot episodes, Zero-WAM<sup>&dagger;</sup> with human videos and Coding-WAM with twin videos, so the two differ
+          only in the reference. The other numbers are those reported by Zero-WAM. Bold marks the better of the two fine-tuned
+          models.</caption>
+        <thead>
+          <tr><th scope="col">Task</th><th scope="col">WAN-Action</th><th scope="col">LingBot-VA</th><th scope="col">Zero-WAM</th>
+            <th scope="col" class="ctl">Zero-WAM<sup>&dagger;</sup><small>human video</small></th><th scope="col" class="ctl">Coding-WAM<small>twin video</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Place object on scale</th><td>3.00 <span class="pm">&plusmn; 2.16</span></td><td>6.17 <span class="pm">&plusmn; 4.87</span></td><td>24.67 <span class="pm">&plusmn; 2.05</span></td><td class="ctl">39.00 <span class="pm">&plusmn; 7.14</span></td><td class="ctl"><b>59.00</b> <span class="pm">&plusmn; 3.83</span></td></tr>
+          <tr><th scope="row">Stamp seal</th><td>7.33 <span class="pm">&plusmn; 1.25</span></td><td>3.67 <span class="pm">&plusmn; 2.49</span></td><td>47.00 <span class="pm">&plusmn; 4.55</span></td><td class="ctl">70.50 <span class="pm">&plusmn; 4.32</span></td><td class="ctl"><b>82.50</b> <span class="pm">&plusmn; 3.69</span></td></tr>
+          <tr><th scope="row">Open microwave</th><td>2.26 <span class="pm">&plusmn; 1.60</span></td><td>29.33 <span class="pm">&plusmn; 10.66</span></td><td>59.00 <span class="pm">&plusmn; 2.83</span></td><td class="ctl">37.50 <span class="pm">&plusmn; 4.58</span></td><td class="ctl"><b>50.50</b> <span class="pm">&plusmn; 4.26</span></td></tr>
+          <tr><th scope="row">Move stapler to pad</th><td>10.67 <span class="pm">&plusmn; 1.70</span></td><td>23.33 <span class="pm">&plusmn; 8.22</span></td><td>69.14 <span class="pm">&plusmn; 2.93</span></td><td class="ctl">85.50 <span class="pm">&plusmn; 3.12</span></td><td class="ctl"><b>91.50</b> <span class="pm">&plusmn; 2.64</span></td></tr>
+          <tr><th scope="row">Place bread in basket</th><td>15.26 <span class="pm">&plusmn; 2.55</span></td><td>17.33 <span class="pm">&plusmn; 6.18</span></td><td>35.00 <span class="pm">&plusmn; 3.74</span></td><td class="ctl">47.50 <span class="pm">&plusmn; 6.32</span></td><td class="ctl"><b>54.00</b> <span class="pm">&plusmn; 5.10</span></td></tr>
+          <tr><th scope="row">Place empty cup</th><td>38.33 <span class="pm">&plusmn; 2.05</span></td><td>42.33 <span class="pm">&plusmn; 7.85</span></td><td>84.87 <span class="pm">&plusmn; 0.18</span></td><td class="ctl"><b>92.50</b> <span class="pm">&plusmn; 3.15</span></td><td class="ctl">84.50 <span class="pm">&plusmn; 3.87</span></td></tr>
+          <tr><th scope="row">Stack blocks three</th><td>0.00 <span class="pm">&plusmn; 0.00</span></td><td>0.00 <span class="pm">&plusmn; 0.00</span></td><td>9.00 <span class="pm">&plusmn; 2.16</span></td><td class="ctl">9.50 <span class="pm">&plusmn; 2.35</span></td><td class="ctl">9.50 <span class="pm">&plusmn; 2.66</span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Average</th><td>10.98 <span class="pm">&plusmn; 1.07</span></td><td>17.45 <span class="pm">&plusmn; 1.40</span></td><td>46.95 <span class="pm">&plusmn; 0.72</span></td><td class="ctl">54.57 <span class="pm">&plusmn; 1.78</span></td><td class="ctl"><b>61.64</b> <span class="pm">&plusmn; 1.44</span></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="why">
+      <div class="prose">
+        <h3>The twin-trained model relies on its reference</h3>
+        <p>A model can profit from a better reference only if its actions depend on the reference. On 70 held-out
+          demonstrations of the seven unseen tasks, we exchange each episode&rsquo;s own reference for the reference of a
+          different task. The action loss of the model trained on twin videos rises by 18%, and that of the model trained
+          on human videos by only 1.5%.</p>
+        <p>The model trained on human videos is thus nearly indifferent to which video it is given, whereas the model
+          trained on twin videos relies on its reference to choose its actions.</p>
+      </div>
+      <div class="swap" role="img" aria-label="Rise of the action loss with the reference of a different task: 18 percent for the model trained on twin videos, 1.5 percent for the model trained on human videos">
+        <p class="bars-title">Rise of the action loss <span>with the reference of a different task</span></p>
+        <div class="bar-row ours"><span class="name">Twin videos</span><span class="track"><i style="--v:90"></i></span><span class="val">+18%</span></div>
+        <div class="bar-row"><span class="name">Human videos</span><span class="track"><i style="--v:7.5"></i></span><span class="val">+1.5%</span></div>
+        <p class="swap-foot">The own reference gives the lower loss in 53 of the 70 episodes for the model trained on twin
+          videos, and in 40 of the 70 for the model trained on human videos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= real robot ================= -->
+  <section class="wrap" id="real-robot">
+    <p class="eyebrow">Real robot &middot; AgileX Piper</p>
+    <h2>Zero-shot to an unseen object in new layouts</h2>
+    <p class="lead">On a real arm, Coding-WAM generalizes zero-shot to a can that occurs in no demonstration. In layouts
+      that are new in every trial, the can reaches the instructed container in 24 of 30 trials.</p>
+    <figure class="fig fig-wide">
+      <img src="img/real_setup.webp" width="2200" height="540" loading="lazy"
+        alt="Real-robot setup and tasks: the Piper arm with its front and wrist cameras, one demonstration per target with a red or silver can, and two test layouts with the unseen blue can.">
+      <figcaption>Setup and tasks. (a) The arm with its front and wrist cameras and the unseen blue can. (b&ndash;d) Seen in
+        training: start and end of one demonstration per target. (e, f) Unseen at test: the blue can, and in (f) an arrangement
+        of the containers that occurs in no demonstration.</figcaption>
+    </figure>
+    <div class="real-grid">
+      <div class="prose">
+        <p>The robot is a single AgileX Piper arm with a front and a wrist camera. Its world action model is fine-tuned on 216
+          teleoperated demonstrations, each of which places a red or a silver can in a bowl, on a plate or in a basket.</p>
+        <p>The test departs from the demonstrations in two ways. The can is blue and taller than the training cans, and the
+          layout is new in every trial. The table always holds all three containers and one of the training cans. For every
+          trial a new agent writes the twin video from the first camera frame.</p>
+        <p>In no trial does the robot pick up the training can or take the blue can to another container. The new object thus
+          required no new demonstration.</p>
+      </div>
+      <ul class="tally" aria-label="Successful trials per target">
+        <li><b>9<span>/10</span></b>Bowl</li>
+        <li><b>8<span>/10</span></b>Plate</li>
+        <li><b>7<span>/10</span></b>Basket</li>
+        <li class="total"><b>24<span>/30</span></b>All trials</li>
+      </ul>
+    </div>
+    <div class="more">
+      <h3>More trials</h3>
+      <p class="note">Six more of the 24 successful trials, each in its own layout, played at twice the speed.</p>
+      <div class="gallery" data-gallery>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="media/more_t3_05.jpg" src="media/more_t3_05.mp4" aria-label="Front camera: the arm follows the instruction put the blue can in the bowl"></video>
+          <figcaption><q>put the blue can in the bowl</q><span>can starts on the plate</span></figcaption>
+        </figure>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="media/more_t3_10.jpg" src="media/more_t3_10.mp4" aria-label="Front camera: the arm follows the instruction put the blue can in the bowl"></video>
+          <figcaption><q>put the blue can in the bowl</q><span>can starts next to the bowl</span></figcaption>
+        </figure>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="media/more_t4_02.jpg" src="media/more_t4_02.mp4" aria-label="Front camera: the arm follows the instruction put the blue can on the plate"></video>
+          <figcaption><q>put the blue can on the plate</q><span>can starts beside the plate</span></figcaption>
+        </figure>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="media/more_t4_10.jpg" src="media/more_t4_10.mp4" aria-label="Front camera: the arm follows the instruction put the blue can on the plate"></video>
+          <figcaption><q>put the blue can on the plate</q><span>plate and basket are exchanged</span></figcaption>
+        </figure>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="media/more_t5_03.jpg" src="media/more_t5_03.mp4" aria-label="Front camera: the arm follows the instruction put the blue can in the basket"></video>
+          <figcaption><q>put the blue can in the basket</q><span>basket is turned</span></figcaption>
+        </figure>
+        <figure class="clip">
+          <video muted loop playsinline preload="none" poster="media/more_t5_10.jpg" src="media/more_t5_10.mp4" aria-label="Front camera: the arm follows the instruction put the blue can in the basket"></video>
+          <figcaption><q>put the blue can in the basket</q><span>can starts on the table</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= abstract ================= -->
+  <section class="wrap" id="abstract">
+    <h2>Abstract</h2>
+    <div class="abstract-text">
+    <p>Given only a language instruction, a world action model (WAM) has to imagine on its own how a task will unfold,
+      and its actions follow what it imagines. In-context WAMs ease this burden by showing the model a human video of the
+      task as a reference. Yet this reference shows a human rather than the robot, often in a different scene and from a
+      different viewpoint, and its motion is never tested for feasibility on the robot.</p>
+    <p>We propose <strong>Coding-WAM</strong>, in which a coding agent instead produces the reference for the robot&rsquo;s
+      own situation by imagining the task in code. The agent writes a short program that makes the robot perform the task in
+      a physics twin of the scene, built from a single RGB-D image, and revises the program until its coded success checks
+      pass. Rendered from the pose of the robot&rsquo;s camera, the accepted run becomes a twin video, which an in-context
+      WAM follows in closed loop in the real scene.</p>
+    <p>On seven unseen RoboTwin&nbsp;2.0 tasks, replacing human videos with twin videos raises the average success rate
+      from 54.6% to 61.6%. On a real robot arm, Coding-WAM generalizes to an unseen object in new layouts, succeeding in
+      24 of 30 trials.</p>
+    </div>
+  </section>
+
+  <!-- ================= bibtex ================= -->
+  <section class="wrap" id="bibtex">
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button type="button" class="copy" data-copy="#bib-entry">Copy</button>
+<!-- EDIT: complete the author list and the venue. -->
+<pre id="bib-entry" tabindex="0">@article{bao2026codingwam,
+  title  = {Imagine in Code, Act in the World: Code-Guided World Action Models},
+  author = {Bao, Wenrui and Liu, Xinxin and others},
+  year   = {2026}
+}</pre>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Coding-WAM &middot; Imagine in Code, Act in the World: Code-Guided World Action Models</p>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
