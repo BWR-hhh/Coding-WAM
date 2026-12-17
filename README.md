@@ -10,8 +10,8 @@
 <p align="center">
   <a href="https://bwr-hhh.github.io/Coding-WAM/"><img alt="Project page" src="https://img.shields.io/badge/Project%20page-2A9D8F?style=for-the-badge"></a>
   <img alt="Paper, coming soon" src="https://img.shields.io/badge/Paper-coming%20soon-8B949E?style=for-the-badge">
-  <a href="https://huggingface.co/ruirui4/CodingWAM"><img alt="Models on Hugging Face" src="https://img.shields.io/badge/Models-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
-  <a href="https://huggingface.co/datasets/ruirui4/CodingWAM"><img alt="Twin videos on Hugging Face" src="https://img.shields.io/badge/Twin%20videos-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
+  <a href="https://huggingface.co/ruirui4/Coding-WAM"><img alt="Models on Hugging Face" src="https://img.shields.io/badge/Models-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
+  <a href="https://huggingface.co/datasets/ruirui4/Coding-WAM"><img alt="Twin videos on Hugging Face" src="https://img.shields.io/badge/Twin%20videos-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/Apache%202.0-5C6B73?style=for-the-badge"></a>
 </p>
 
@@ -59,8 +59,8 @@ is the same model fine-tuned with Zero-WAM's human videos.
 
 | | Where | Contents |
 | --- | --- | --- |
-| **Models** | [Hugging&nbsp;Face](https://huggingface.co/ruirui4/CodingWAM) | the two fine-tuned RoboTwin models, about 74 GB |
-| **Twin videos** | [Hugging&nbsp;Face](https://huggingface.co/datasets/ruirui4/CodingWAM) | the twin videos used for Table 1, one per task and scene seed (140 videos) |
+| **Models** | [Hugging&nbsp;Face](https://huggingface.co/ruirui4/Coding-WAM) | the two fine-tuned RoboTwin models, about 74 GB |
+| **Twin videos** | [Hugging&nbsp;Face](https://huggingface.co/datasets/ruirui4/Coding-WAM) | the twin videos used for Table 1, one per task and scene seed (140 videos) |
 | **Evaluation pipeline** | this&nbsp;repository | a small patch for Zero-WAM's RoboTwin evaluation and the scripts in `scripts/` |
 | **Project page** | [`docs/`](docs/) | the website of the paper |
 
@@ -68,8 +68,8 @@ The two models and the reference that each one receives at test time (Zero-WAM�
 
 | Model | Folder | Reference at test time |
 | --- | --- | --- |
-| **Coding-WAM** | [`robotwin-twin`](https://huggingface.co/ruirui4/CodingWAM/tree/main/robotwin-twin) | the twin video of the episode's scene, from the [twin videos](https://huggingface.co/datasets/ruirui4/CodingWAM) |
-| **Zero-WAM†** | [`robotwin-human-baseline`](https://huggingface.co/ruirui4/CodingWAM/tree/main/robotwin-human-baseline) | Zero-WAM's human video of the task |
+| **Coding-WAM** | [`robotwin-twin`](https://huggingface.co/ruirui4/Coding-WAM/tree/main/robotwin-twin) | the twin video of the episode's scene, from the [twin videos](https://huggingface.co/datasets/ruirui4/Coding-WAM) |
+| **Zero-WAM†** | [`robotwin-human-baseline`](https://huggingface.co/ruirui4/Coding-WAM/tree/main/robotwin-human-baseline) | Zero-WAM's human video of the task |
 
 > [!NOTE]
 > The code that produces twin videos (the coding agent and ImagineKit) and the training code are not included yet.
@@ -136,12 +136,12 @@ export ROBOTWIN_ROOT=/path/to/Robotwin
 
 ```bash
 # both models (about 74 GB), or one of them with --include "robotwin-twin/**"
-hf download ruirui4/CodingWAM --local-dir checkpoints/CodingWAM
+hf download ruirui4/Coding-WAM --local-dir checkpoints/Coding-WAM
 # the twin videos
-hf download ruirui4/CodingWAM --repo-type dataset --local-dir twin_refs
+hf download ruirui4/Coding-WAM --repo-type dataset --local-dir twin_refs
 ```
 
-`checkpoints/CodingWAM/robotwin-twin` and `checkpoints/CodingWAM/robotwin-human-baseline` are the two model folders.
+`checkpoints/Coding-WAM/robotwin-twin` and `checkpoints/Coding-WAM/robotwin-human-baseline` are the two model folders.
 
 The human-video baseline reads the latents of Zero-WAM's human videos from the HumanGen dataset:
 
@@ -158,11 +158,11 @@ hf download Robbyant-Research/HumanGen --repo-type dataset \
 
 ```bash
 # Coding-WAM: every scene seed has its own twin video
-MODEL_PATH=$PWD/checkpoints/CodingWAM/robotwin-twin TWIN_REFS=$PWD/twin_refs \
+MODEL_PATH=$PWD/checkpoints/Coding-WAM/robotwin-twin TWIN_REFS=$PWD/twin_refs \
   bash scripts/run_eval.sh twin move_stapler_pad results/twin
 
 # human-video baseline: the human video that Zero-WAM assigns to the task
-MODEL_PATH=$PWD/checkpoints/CodingWAM/robotwin-human-baseline \
+MODEL_PATH=$PWD/checkpoints/Coding-WAM/robotwin-human-baseline \
   bash scripts/run_eval.sh human move_stapler_pad results/human
 ```
 
@@ -175,7 +175,7 @@ All seven tasks:
 ```bash
 for task in place_object_scale stamp_seal open_microwave move_stapler_pad place_bread_basket place_empty_cup \
             stack_blocks_three; do
-  MODEL_PATH=$PWD/checkpoints/CodingWAM/robotwin-twin TWIN_REFS=$PWD/twin_refs \
+  MODEL_PATH=$PWD/checkpoints/Coding-WAM/robotwin-twin TWIN_REFS=$PWD/twin_refs \
     bash scripts/run_eval.sh twin "$task" results/twin
 done
 ```
