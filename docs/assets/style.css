@@ -11,9 +11,11 @@
   --twin: #2A9D8F;           /* imagined in code */
   --twin-ink: #1C776C;       /* the same hue for small text */
   --twin-tint: #E2F1EE;
+  --twin-card: #C9E8E1; --twin-edge: #86CCBF; --twin-deep: #17665C;   /* the card of step 1 in the method section */
   --real: #E76F51;           /* acted in the world */
   --real-ink: #BF4B2C;
   --real-tint: #FBE8E0;
+  --real-card: #FCD3C3; --real-edge: #F0A088; --real-deep: #A93F22;   /* the card of step 2 */
   --code-bg: #182A33;
   --code-fg: #D8E4E2;
   /* fonts: change the three families here and the stylesheet link in index.html */
@@ -143,9 +145,10 @@ main > .numbers { margin-top: clamp(28px, 4vw, 44px); }
 
 /* ---------- method ---------- */
 .phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: 1.2em 0 var(--gap); }
-.phase { border-radius: var(--r); padding: clamp(16px, 2.4vw, 24px); }
+.phase { border-radius: var(--r); padding: clamp(16px, 2.4vw, 24px); border: 1.5px solid transparent; }
 .phase p { margin: 0; }
-.phase-code { background: var(--twin-tint); } .phase-world { background: var(--real-tint); }
+.phase-code { background: var(--twin-card); border-color: var(--twin-edge); } .phase-world { background: var(--real-card); border-color: var(--real-edge); }
+.phase-code h3 { color: var(--twin-deep); } .phase-world h3 { color: var(--real-deep); }
 .phase .num { display: inline-grid; place-items: center; width: 1.55em; height: 1.55em; border-radius: 50%; color: #fff; font: 700 0.85em/1 var(--display); margin-right: 0.5em; vertical-align: 0.08em; }
 .phase-code .num { background: var(--twin); } .phase-world .num { background: var(--real); }
 .fig { margin: 0; }
