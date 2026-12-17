@@ -8,11 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://bwr-hhh.github.io/Coding-WAM/"><img alt="Project page" src="https://img.shields.io/badge/Project%20page-2A9D8F?style=for-the-badge"></a>
-  <img alt="Paper, coming soon" src="https://img.shields.io/badge/Paper-coming%20soon-8B949E?style=for-the-badge">
-  <a href="https://huggingface.co/ruirui4/Coding-WAM"><img alt="Models on Hugging Face" src="https://img.shields.io/badge/Models-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
-  <a href="https://huggingface.co/datasets/ruirui4/Coding-WAM"><img alt="Twin videos on Hugging Face" src="https://img.shields.io/badge/Twin%20videos-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
-  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/Apache%202.0-5C6B73?style=for-the-badge"></a>
+  <a href="https://bwr-hhh.github.io/Coding-WAM/"><img src="assets/btn-project-page.svg" height="36" alt="Project page"></a>&nbsp;
+  <img src="assets/btn-paper.svg" height="36" alt="Paper (soon)">&nbsp;
+  <a href="https://huggingface.co/ruirui4/Coding-WAM"><img src="assets/btn-models.svg" height="36" alt="Models"></a>&nbsp;
+  <a href="https://huggingface.co/datasets/ruirui4/Coding-WAM"><img src="assets/btn-twin-videos.svg" height="36" alt="Twin videos"></a>
 </p>
 
 <!-- TODO(release): paper link -->
