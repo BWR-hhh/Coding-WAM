@@ -1,31 +1,78 @@
-# Coding-WAM: RoboTwin evaluation
+<h1 align="center">Imagine in Code, Act in the World</h1>
 
-[Project page](https://bwr-hhh.github.io/CodingWAM/) · [Models](https://huggingface.co/ruirui4/CodingWAM) · [Twin videos](https://huggingface.co/datasets/ruirui4/CodingWAM)
+<h3 align="center">Code-Guided World Action Models</h3>
 
-<!-- TODO(release): paper link, author list -->
+<p align="center">
+  <b>Wenrui Bao</b><sup>1</sup>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<b>Xinxin Liu</b><sup>1</sup><br>
+  <sup>1</sup>University of Central Florida
+</p>
 
-Code to reproduce the RoboTwin 2.0 results of **"Imagine in Code, Act in the World: Code-Guided World Action
-Models"** (Table 1, the two fine-tuned models).
+<p align="center">
+  <a href="https://bwr-hhh.github.io/Coding-WAM/"><img alt="Project page" src="https://img.shields.io/badge/Project%20page-2A9D8F?style=for-the-badge"></a>
+  <img alt="Paper, coming soon" src="https://img.shields.io/badge/Paper-coming%20soon-8B949E?style=for-the-badge">
+  <a href="https://huggingface.co/ruirui4/CodingWAM"><img alt="Models on Hugging Face" src="https://img.shields.io/badge/Models-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
+  <a href="https://huggingface.co/datasets/ruirui4/CodingWAM"><img alt="Twin videos on Hugging Face" src="https://img.shields.io/badge/Twin%20videos-E76F51?style=for-the-badge&logo=huggingface&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/Apache%202.0-5C6B73?style=for-the-badge"></a>
+</p>
 
-Coding-WAM gives a world action model (WAM) a *twin video* as its reference: a video of the robot's own digital
-twin carrying out the task in the scene of the episode. The WAM is [Zero-WAM](https://github.com/robbyant-research/Zero-WAM),
-fine-tuned to follow twin videos. The baseline is the same model fine-tuned with Zero-WAM's human videos.
+<!-- TODO(release): paper link -->
 
-Coding-WAM is a **strong zero-shot policy**. On the seven unseen tasks of RoboTwin 2.0, it succeeds in 61.6% of the
+<p align="center">
+  <img src="assets/teaser.gif" width="100%" alt="Two RoboTwin 2.0 episodes, place bread in basket and move stapler to pad. Left: the twin video that the coding agent writes for the scene. Right: the robot's rollout, which follows the twin video in closed loop.">
+</p>
+
+<p align="center">
+  <sub>Two unseen tasks of RoboTwin 2.0. Left, the twin video that the coding agent imagines in code for the scene of the episode.<br>
+  Right, the rollout of the world action model, which follows the twin video in closed loop.</sub>
+</p>
+
+<p align="center">
+  <a href="#how-it-works">How it works</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="#results">Results</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="#setup">Setup</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="#evaluation">Evaluation</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="#notes">Notes</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="#citation">Citation</a>
+</p>
+
+---
+
+Coding-WAM is a **strong zero-shot policy**. On the seven unseen tasks of RoboTwin 2.0, it succeeds in **61.6%** of the
 episodes, against 54.6% for the baseline.
 
-This release contains
+This repository reproduces the RoboTwin 2.0 results of the paper (Table 1, the two fine-tuned models).
 
-- the two fine-tuned RoboTwin models,
-- the twin videos used for Table 1, one per task and scene seed (140 videos),
-- the evaluation pipeline: a small patch for Zero-WAM's RoboTwin evaluation and the scripts in `scripts/`.
+## How it works
 
-The code that produces twin videos (the coding agent and ImagineKit) and the training code are not included yet.
+Coding-WAM gives a world action model (WAM) a *twin video* as its reference: a video of the robot's own digital
+twin carrying out the task in the scene of the episode.
 
-| | Model | Reference at test time |
+1. **Imagine in code.** From one RGB-D image, the agent gets a physics twin of the scene, with one primitive per
+   object. It writes the task as a short program of skills and success checks, runs the program in the twin, and
+   revises it until the checks pass.
+2. **Act in the world.** The accepted run is rendered from the pose of the robot's camera. This twin video shows the
+   robot itself in its current scene, and the WAM follows it in closed loop from its own camera images.
+
+<p align="center">
+  <img src="docs/img/overview.webp" width="100%" alt="Overview of Coding-WAM. Top: the coding agent reads the sensor package and the instruction, writes a task program and checks it in the physics twin. Bottom: the verified run is rendered as a twin video, which the world action model follows in closed loop.">
+</p>
+
+The WAM is [Zero-WAM](https://github.com/robbyant-research/Zero-WAM), fine-tuned to follow twin videos. The baseline
+is the same model fine-tuned with Zero-WAM's human videos.
+
+## What is released
+
+| | Where | Contents |
 | --- | --- | --- |
-| Coding-WAM (twin video) | [`ruirui4/CodingWAM`](https://huggingface.co/ruirui4/CodingWAM), folder `robotwin-twin` | twin video of the episode's scene, dataset [`ruirui4/CodingWAM`](https://huggingface.co/datasets/ruirui4/CodingWAM) |
-| Zero-WAM† (human video) | [`ruirui4/CodingWAM`](https://huggingface.co/ruirui4/CodingWAM), folder `robotwin-human-baseline` | Zero-WAM's human video of the task |
+| **Models** | [Hugging&nbsp;Face](https://huggingface.co/ruirui4/CodingWAM) | the two fine-tuned RoboTwin models, about 74 GB |
+| **Twin videos** | [Hugging&nbsp;Face](https://huggingface.co/datasets/ruirui4/CodingWAM) | the twin videos used for Table 1, one per task and scene seed (140 videos) |
+| **Evaluation pipeline** | this&nbsp;repository | a small patch for Zero-WAM's RoboTwin evaluation and the scripts in `scripts/` |
+| **Project page** | [`docs/`](docs/) | the website of the paper |
+
+The two models and the reference that each one receives at test time (Zero-WAM† is the baseline):
+
+| Model | Folder | Reference at test time |
+| --- | --- | --- |
+| **Coding-WAM** | [`robotwin-twin`](https://huggingface.co/ruirui4/CodingWAM/tree/main/robotwin-twin) | the twin video of the episode's scene, from the [twin videos](https://huggingface.co/datasets/ruirui4/CodingWAM) |
+| **Zero-WAM†** | [`robotwin-human-baseline`](https://huggingface.co/ruirui4/CodingWAM/tree/main/robotwin-human-baseline) | Zero-WAM's human video of the task |
+
+> [!NOTE]
+> The code that produces twin videos (the coding agent and ImagineKit) and the training code are not included yet.
 
 ## Results
 
@@ -57,6 +104,10 @@ export ZERO_WAM_ROOT=$PWD
 
 The patch changes three files and leaves the default behaviour of Zero-WAM as it is.
 
+<details>
+<summary><b>What the patch changes</b></summary>
+<br>
+
 - `evaluation/robotwin/eval_policy_client_openpi.py`
   - `EVAL_SEEDS_FILE`: evaluate a fixed list of scene seeds, one episode per entry, so that both models see the same
     scenes. A listed seed is never replaced by another one.
@@ -65,6 +116,8 @@ The patch changes three files and leaves the default behaviour of Zero-WAM as it
 - `wan_va/wan_va_server.py`: with `ICL_TEXT_OFF=1` the reference comes with the empty-text embedding. Both released
   models were fine-tuned with language disabled and are evaluated with this setting.
 - `wan_va/modules/model.py`: falls back to PyTorch attention when no flash-attn build can be imported.
+
+</details>
 
 ### 2. Environments
 
