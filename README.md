@@ -17,12 +17,12 @@
 <!-- TODO(release): paper link -->
 
 <p align="center">
-  <img src="assets/teaser.gif" width="100%" alt="Two RoboTwin 2.0 episodes, place bread in basket and move stapler to pad. Left: the twin video that the coding agent writes for the scene. Right: the robot's rollout, which follows the twin video in closed loop.">
+  <img src="assets/teaser.gif" width="100%" alt="Three trials on a real AgileX Piper arm with a blue can that occurs in no demonstration. The can goes in the bowl, on the plate and in the basket. Top: the twin video that the coding agent writes for the scene. Bottom: the real robot, which follows the twin video in closed loop.">
 </p>
 
 <p align="center">
-  <sub>Two unseen tasks of RoboTwin 2.0. Left, the twin video that the coding agent imagines in code for the scene of the episode.<br>
-  Right, the rollout of the world action model, which follows the twin video in closed loop.</sub>
+  <sub>Three zero-shot trials on a real robot arm, with a blue can that occurs in no demonstration.<br>
+  Top, the twin video that the coding agent imagines in code. Bottom, the real arm follows the twin video in closed loop.</sub>
 </p>
 
 <p align="center">
@@ -32,9 +32,11 @@
 ---
 
 Coding-WAM is a **strong zero-shot policy**. On the seven unseen tasks of RoboTwin 2.0, it succeeds in **61.6%** of the
-episodes, against 54.6% for the baseline.
+episodes, against 54.6% for the baseline. On a real robot arm, it generalizes to an unseen object in new layouts,
+succeeding in **24 of 30** trials.
 
-This repository reproduces the RoboTwin 2.0 results of the paper (Table 1, the two fine-tuned models).
+This repository reproduces the RoboTwin 2.0 results of the paper (Table 1, the two fine-tuned models). The real-robot
+experiment is shown on the [project page](https://bwr-hhh.github.io/Coding-WAM/#real-robot).
 
 ## How it works
 
