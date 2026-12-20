@@ -352,15 +352,17 @@
   <section class="wrap" id="abstract">
     <h2>Abstract</h2>
     <div class="abstract-text">
-    <p>Given only a language instruction, a world action model (WAM) has to imagine on its own how a task will unfold,
-      and its actions follow what it imagines. In-context WAMs ease this burden by showing the model a human video of the
+    <p>World action models (WAMs) predict the future of a scene and use this prediction to choose a robot&rsquo;s actions.
+      Given only a language instruction, a WAM has to imagine on its own how the task will unfold, and its actions follow
+      what it imagines, even when this is wrong. In-context WAMs ease this burden by showing the model a human video of the
       task as a reference. Yet this reference shows a human rather than the robot, often in a different scene and from a
       different viewpoint, and its motion is never tested for feasibility on the robot.</p>
-    <p>We propose <strong>Coding-WAM</strong>, in which a coding agent instead produces the reference for the robot&rsquo;s
-      own situation by imagining the task in code. The agent writes a short program that makes the robot perform the task in
-      a physics twin of the scene, built from a single RGB-D image, and revises the program until its coded success checks
-      pass. Rendered from the pose of the robot&rsquo;s camera, the accepted run becomes a twin video, which an in-context
-      WAM follows in closed loop in the real scene.</p>
+    <p>We propose <strong>Coding-WAM</strong>, which replaces the human video with a <em>twin video</em>, a simulated
+      video of the robot itself performing the task in its current scene, seen from its own camera. A coding agent produces
+      the twin video by imagining the task in code. The agent writes a short program that makes the robot perform the task
+      in a physics twin of the scene, built from a single RGB-D image, and revises the program until its coded success
+      checks pass. The accepted run is rendered as the twin video, and the WAM acts in the real scene by following this
+      video in closed loop.</p>
     <p>On seven unseen RoboTwin&nbsp;2.0 tasks, replacing human videos with twin videos raises the average success rate
       from 54.6% to 61.6%. On a real robot arm, Coding-WAM generalizes to an unseen object in new layouts, succeeding in
       24 of 30 trials.</p>
