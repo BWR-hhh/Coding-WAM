@@ -8,6 +8,15 @@
 </p>
 
 <p align="center">
+  <img src="assets/logo_ucf.png" height="46" align="middle" alt="University of Central Florida">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/logo_epfl.png" height="20" align="middle" alt="EPFL">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo_dreamlabs_light.png">
+    <img src="assets/logo_dreamlabs.png" height="15" align="middle" alt="Dream Labs">
+  </picture>
+</p>
+
+<p align="center">
   <a href="https://bwr-hhh.github.io/Coding-WAM/"><img src="assets/btn-project-page.svg" height="36" alt="Project page"></a>&nbsp;
   <img src="assets/btn-paper.svg" height="36" alt="Paper (soon)">&nbsp;
   <a href="https://huggingface.co/ruirui4/Coding-WAM"><img src="assets/btn-models.svg" height="36" alt="Models"></a>&nbsp;

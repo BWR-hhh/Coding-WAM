@@ -74,6 +74,10 @@ h1 { margin: 0; display: grid; gap: 0.06em; justify-items: center; }
 .authors .todo { color: var(--mute); font-weight: 400; border-bottom: 1px dashed var(--line); }
 .affil { margin: 0.35em 0 0; font-size: 0.95rem; color: var(--mute); }
 .byline sup { line-height: 0; }
+/* Affiliation logos: heights differ so that the three marks carry about the same visual weight. */
+.logos { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 30px; margin-top: 0.9em; }
+.logos img { display: block; width: auto; }
+.logo-ucf { height: 50px; } .logo-epfl { height: 21px; } .logo-dream { height: 16px; }
 .todo-inline { margin-left: 1.2em; border-bottom: 1px dashed var(--line); }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 1.2em; }
 .btn { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: #fff;
