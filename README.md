@@ -1,4 +1,4 @@
-<h1 align="center">Imagine in Code, Act in the World</h1>
+<h1 align="center">Code2World2Action</h1>
 
 <h3 align="center">Code-Guided World Action Models</h3>
 
@@ -258,7 +258,7 @@ under the same license.
 
 ```bibtex
 @article{bao2026codingwam,
-  title  = {Imagine in Code, Act in the World: Code-Guided World Action Models},
+  title  = {Code2World2Action: Code-Guided World Action Models},
   author = {Bao, Wenrui and Liu, Xinxin and Ren, Bin and Ge, Yunhao and Shang, Yuzhang},
   year   = {2026}
 }
