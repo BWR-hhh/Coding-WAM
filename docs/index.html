@@ -365,15 +365,18 @@
       language instruction. Errors in the predicted motion can then propagate to the robot&rsquo;s actions. Recent methods
       guide the prediction with a human video of the task, but the WAM must still adapt the shown motion to the
       robot&rsquo;s embodiment and current scene.</p>
-    <p>To give the WAM a reference it can follow directly, we simulate how the robot itself would perform the task in the
-      scene it observes. Our method, <strong>Coding-WAM</strong>, builds a physics twin of this scene from a single RGB-D
-      image. A coding agent translates the instruction into a program and revises it in the twin until the simulated robot
-      completes the task. We render the successful rollout from the robot&rsquo;s viewpoint as a <em>twin video</em>, which
-      the WAM follows in closed loop using live observations. Generating these references at test time allows the same
-      policy to tackle unseen tasks and layouts without a human video for each of them.</p>
-    <p>Across seven unseen RoboTwin&nbsp;2.0 tasks, the same WAM achieves a mean success rate of 61.6% with twin videos
-      and 54.6% with human videos when fine-tuned on the same robot episodes. On a real robot, Coding-WAM places a
-      previously unseen can at the specified target in 24 of 30 trials across novel layouts.</p>
+    <p>We instead follow a <span class="nowrap"><span class="t-code">Code</span>2<span class="t-world">World</span>2<span class="t-action">Action</span></span>
+      pipeline, in which a coding agent solves the task in code and in a simulated world before the robot acts. This
+      brings test-time reasoning and physics-based verification to the WAM. Our method, <strong>Coding-WAM</strong>,
+      builds a physics twin of the current scene from a single RGB-D image. The agent translates the instruction into a
+      program and revises it in the twin until the simulated robot completes the task. We render the successful rollout
+      from the robot&rsquo;s viewpoint as a <em>twin video</em>, which the WAM follows in closed loop using live
+      observations.</p>
+    <p>The twin video thus carries a plan tested in code to the WAM&rsquo;s learned control, so the same policy handles
+      unseen tasks and layouts without new human videos. Across seven unseen RoboTwin&nbsp;2.0 tasks, the same WAM
+      achieves a mean success rate of 61.6% with twin videos and 54.6% with human videos when fine-tuned on the same
+      robot episodes. On a real robot, Coding-WAM places a previously unseen can at the specified target in 24 of 30
+      trials across novel layouts.</p>
     </div>
   </section>
 
