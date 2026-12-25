@@ -81,9 +81,6 @@ The two models and the reference that each one receives at test time (Zero-WAMâ€
 | **Coding-WAM** | [`robotwin-twin`](https://huggingface.co/ruirui4/Coding-WAM/tree/main/robotwin-twin) | the twin video of the episode's scene, from the [twin videos](https://huggingface.co/datasets/ruirui4/Coding-WAM) |
 | **Zero-WAMâ€ ** | [`robotwin-human-baseline`](https://huggingface.co/ruirui4/Coding-WAM/tree/main/robotwin-human-baseline) | Zero-WAM's human video of the task |
 
-> [!NOTE]
-> The code that produces twin videos (the coding agent and ImagineKit) and the training code are not included yet.
-
 ## Results
 
 Zero-shot success rates (%) on the seven unseen tasks of RoboTwin 2.0, which are held out from training. Each task
