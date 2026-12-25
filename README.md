@@ -3,8 +3,8 @@
 <h3 align="center">Code-Guided World Action Models</h3>
 
 <p align="center">
-  <b>Wenrui Bao</b><sup>1</sup>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<b>Xinxin Liu</b><sup>1</sup><br>
-  <sup>1</sup>University of Central Florida
+  <b>Wenrui Bao</b><sup>1</sup>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<b>Xinxin Liu</b><sup>1</sup>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<b>Bin Ren</b><sup>2</sup>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<b>Yunhao Ge</b><sup>3</sup>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<b>Yuzhang Shang</b><sup>1</sup><br>
+  <sup>1</sup>University of Central Florida&nbsp;&nbsp;&nbsp;<sup>2</sup>EPFL&nbsp;&nbsp;&nbsp;<sup>3</sup>Dream Labs
 </p>
 
 <p align="center">
@@ -245,12 +245,12 @@ under the same license.
 
 ## Citation
 
-<!-- TODO(release): final author list and venue -->
+<!-- TODO(release): venue -->
 
 ```bibtex
 @article{bao2026codingwam,
   title  = {Imagine in Code, Act in the World: Code-Guided World Action Models},
-  author = {Bao, Wenrui and Liu, Xinxin and others},
+  author = {Bao, Wenrui and Liu, Xinxin and Ren, Bin and Ge, Yunhao and Shang, Yuzhang},
   year   = {2026}
 }
 ```
