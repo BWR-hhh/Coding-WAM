@@ -66,6 +66,7 @@ h1 { margin: 0; display: grid; gap: 0.06em; }
 .authors { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0; margin: 0; font-weight: 500; }
 .authors .todo { color: var(--mute); font-weight: 400; border-bottom: 1px dashed var(--line); }
 .affil { margin: 0.35em 0 0; font-size: 0.95rem; color: var(--mute); }
+.byline sup { line-height: 0; }
 .todo-inline { margin-left: 1.2em; border-bottom: 1px dashed var(--line); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2em; }
 .btn { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: #fff;
