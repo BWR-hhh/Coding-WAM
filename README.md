@@ -18,12 +18,10 @@
 
 <p align="center">
   <a href="https://bwr-hhh.github.io/Coding-WAM/"><img src="assets/btn-project-page.svg" height="36" alt="Project page"></a>&nbsp;
-  <img src="assets/btn-paper.svg" height="36" alt="Paper (soon)">&nbsp;
+  <a href="https://arxiv.org/abs/2612.42338"><img src="assets/btn-paper.svg" height="36" alt="Paper"></a>&nbsp;
   <a href="https://huggingface.co/ruirui4/Coding-WAM"><img src="assets/btn-models.svg" height="36" alt="Models"></a>&nbsp;
   <a href="https://huggingface.co/datasets/ruirui4/Coding-WAM"><img src="assets/btn-twin-videos.svg" height="36" alt="Twin videos"></a>
 </p>
-
-<!-- TODO(release): paper link -->
 
 <p align="center">
   <img src="assets/teaser.gif" width="100%" alt="Three trials on a real AgileX Piper arm with a blue can that occurs in no demonstration. The can goes in the bowl, on the plate and in the basket. Top: the twin video that the coding agent writes for the scene. Bottom: the real robot, which follows the twin video in closed loop.">
@@ -251,12 +249,11 @@ under the same license.
 
 ## Citation
 
-<!-- TODO(release): venue -->
-
 ```bibtex
 @article{bao2026codingwam,
-  title  = {Code2World2Action: Code-Guided World Action Models},
-  author = {Bao, Wenrui and Liu, Xinxin and Ren, Bin and Ge, Yunhao and Shang, Yuzhang},
-  year   = {2026}
+  title   = {Code2World2Action: Code-Guided World Action Models},
+  author  = {Bao, Wenrui and Liu, Xinxin and Ren, Bin and Ge, Yunhao and Shang, Yuzhang},
+  journal = {arXiv preprint arXiv:2612.42338},
+  year    = {2026}
 }
 ```
